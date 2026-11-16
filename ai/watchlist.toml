@@ -63,12 +63,12 @@ notes = "Current Mulroy snapshot of Modem searchable-code guidance; original MIT
 
 [[sources]]
 id = "grilling"
-repo = "dmmulroy/.dotfiles"
-path = "home/.agents/skills/grilling"
+repo = "mattpocock/skills"
+path = "skills/productivity/grilling"
 branch = "main"
 kind = "skill"
 review = "semantic-diff"
-notes = "Reviewed grilling source for ~/Code/mu-stack/skills/grilling/SKILL.md"
+notes = "Maintained original for ~/Code/mu-stack/skills/grilling/SKILL.md (Mulroy copy deleted 2026-10-02)"
 
 [[sources]]
 id = "bro"
@@ -96,42 +96,6 @@ branch = "main"
 kind = "skill"
 review = "semantic-diff"
 notes = "Independent architectural simplification skill; see ~/Code/mu-stack/skills/uncomplect/VENDORED_FROM.md"
-
-[[sources]]
-id = "shaping-framing-doc"
-repo = "rjs/shaping-skills"
-path = "framing-doc"
-branch = "main"
-kind = "skill"
-review = "semantic-diff"
-notes = "Reviewed upstream inspiration for adapted ~/Code/mu-stack/skills/framing-doc/"
-
-[[sources]]
-id = "shaping-kickoff-doc"
-repo = "rjs/shaping-skills"
-path = "kickoff-doc"
-branch = "main"
-kind = "skill"
-review = "semantic-diff"
-notes = "Reviewed upstream inspiration for adapted ~/Code/mu-stack/skills/kickoff-doc/"
-
-[[sources]]
-id = "shaping-breadboarding"
-repo = "rjs/shaping-skills"
-path = "breadboarding"
-branch = "main"
-kind = "skill"
-review = "semantic-diff"
-notes = "Reviewed upstream source for adapted ~/Code/mu-stack/skills/breadboarding/"
-
-[[sources]]
-id = "shaping-breadboard-reflection"
-repo = "rjs/shaping-skills"
-path = "breadboard-reflection"
-branch = "main"
-kind = "skill"
-review = "semantic-diff"
-notes = "Reviewed reflection source folded into adapted ~/Code/mu-stack/skills/breadboarding/"
 
 [[sources]]
 id = "production-release"
@@ -181,7 +145,7 @@ notes = "Assessment-rigor influence for ~/Code/mu-stack/skills/tufte-data-viz/"
 [[sources]]
 id = "hunk-review"
 repo = "modem-dev/hunk"
-path = "skills/hunk-review/SKILL.md"
+path = "packages/hunk/skills/hunk-review/SKILL.md"
 branch = "main"
 kind = "skill"
 review = "semantic-diff"
