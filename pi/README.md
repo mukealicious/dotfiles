@@ -278,6 +278,16 @@ Retained packages:
   lists are never expanded. Apply only Fast patches with `sh pi/install.sh --fast-only`,
   then `/reload`. The [patch notes](patches/README.md#sol-fast-validation) record
   the live comparison and the subscription tier-reporting caveat.
+- **pi-emphasis@0.2.0:** unchanged upstream `johnlindquist/pi-emphasis` pinned at
+  `f884b736c489944ee778ab951c7f78580f137b02`. Display-only: renders `[[Word]]`
+  status pills, label icons and colored bold in assistant replies; stored, copied
+  and exported Markdown is unchanged. Colors come from the active Pi theme (the
+  `system` default follows the terminal's Gruvbox palette), so no local color
+  fork is carried. Icons need Nerd Font symbols: Rex bundles Symbols Nerd Font
+  and WezTerm ships them as a fallback behind Berkeley Mono. In the TUI only, it
+  adds a ~1,500-token `reply_style` prompt section; set `PI_EMPHASIS_GUIDANCE=0`
+  to keep rendering without it, or `PI_EMPHASIS_PILL_ICONS=0` and
+  `PI_EMPHASIS_ROUND_CAPS=0` for plain chips.
 - **pi-subagents@0.74.0:** unchanged upstream source pinned at
   `10694a673cb077b4d3ec6a6cfe68acb6c28b83a5`, including its matching orchestration
   skill. Package prompts and the optional council skill are not auto-loaded.
