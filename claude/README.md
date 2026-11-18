@@ -31,7 +31,8 @@ managed advisors while preserving user-owned entries in `~/.claude/agents/`.
 ## MCP and Hooks
 
 `claude/install.sh` removes the legacy user-scope `context7` entry and attempts
-idempotent `grep_app` registration. `grep_app` is GitHub-wide discovery;
+idempotent `grep_app` and `cloudflare` registration (Cloudflare OAuth happens
+on first use). `grep_app` is GitHub-wide discovery;
 the shared `opensrc` skill covers source-cache acquisition for local inspection.
 Inspect `claude mcp list` to verify local connections and authentication.
 Other OAuth connections, including Linear, are machine/user-managed rather than

@@ -158,6 +158,8 @@ grep -Fq 'priority requested, not server-confirmed' "$FAST_PACKAGE/extensions/in
 [ ! -e "$MODES" ] || fail 'retired modes baseline created'
 jq -e '.defaultProvider == "claude-code" and .defaultModel == "claude-opus-5-5" and .defaultTools == ["+codemode"] and ([.packages[] | select(type == "string") | contains("mcp-adapter")] | any | not)' "$SETTINGS" >/dev/null || fail 'native defaults'
 jq -e '.packages[] | select(type == "object" and .source == "git:github.com/mitsuhiko/agent-stuff@0865c849befd2021490679f96a8dee58c84ac857") | .themes == [] and .prompts == [] and (.extensions == []) and (.skills | length == 8)' "$SETTINGS" >/dev/null || fail 'Mitsupi curation'
+jq -e '.packages[] | select(type == "object" and .source == "git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee") | .themes == [] and .prompts == [] and .extensions == [] and (.skills | length == 6)' "$SETTINGS" >/dev/null || fail 'Cloudflare skill curation'
+grep -Fxq "$HOME/.pi/agent install git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee" "$HOME/installs.log" || fail 'Cloudflare skills not installed'
 jq -e '(.skills | index("~/.dotfiles/.agents/skills") != null) and (.skills | index("!**/.dotfiles/.agents/skills/**") != null)' "$SETTINGS" >/dev/null || fail 'skill projection exclusion'
 for extension in notify modes model-restore; do
   [ -L "$HOME/.pi/agent/extensions/$extension.ts" ] || fail "missing $extension"
@@ -177,6 +179,7 @@ cp "$MODES" "$TMP/legacy-modes"
 cp "$PACKAGE/extensions/prompt-editor.ts" "$TMP/legacy-editor"
 jq '.deviceId="stable-device" | .trackingId="tracking" | .lastChangelogVersion="version" | .defaultModel="chosen-model" | .defaultThinkingLevel="high" | .theme="chosen-theme" | .retry={"maxRetries":4} | .subagents.agentOverrides.worker.model="custom/model" | .subagents.agentOverrides.custom={"disabled":true} | .packages=["stale-package"]' "$SETTINGS" > "$TMP/settings"
 mv "$TMP/settings" "$SETTINGS"
+jq -e '.mcpServers.cloudflare.url == "https://mcp.cloudflare.com/mcp"' "$HOME/.pi/agent/mcp.json" >/dev/null || fail 'fresh mcp.json lacks Cloudflare'
 printf '{"mcpServers":{"custom":{"url":"https://example.com/mcp","enabled":false}}}\n' > "$HOME/.pi/agent/mcp.json"
 cp "$HOME/.pi/agent/mcp.json" "$TMP/mcp"
 # Removing the priority override must survive reinstalls, along with custom models.
@@ -245,7 +248,7 @@ ln -s "$HOME/custom-review.md" "$HOME/.pi/agent/prompts/review.md"
 run || fail 'install with unmanaged review prompt link'
 [ "$(readlink "$HOME/.pi/agent/prompts/review.md")" = "$HOME/custom-review.md" ] || fail 'unmanaged review prompt link changed'
 [ "$(readlink "$HOME/.pi/agent/lib")" = "$HOME/custom-lib" ] || fail 'unmanaged library link changed'
-for package in "$REPO/pi/packages/pi-exa" "$REPO/pi/packages/pi-parallel" "$REPO/pi/packages/pi-subagents" git:github.com/mitsuhiko/agent-stuff@0865c849befd2021490679f96a8dee58c84ac857 git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2 git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02; do
+for package in "$REPO/pi/packages/pi-exa" "$REPO/pi/packages/pi-parallel" "$REPO/pi/packages/pi-subagents" git:github.com/mitsuhiko/agent-stuff@0865c849befd2021490679f96a8dee58c84ac857 git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2 git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02 git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee; do
   if (PI_TEST_INSTALL_FAIL="$package" run); then fail "$package install failure reported success"; fi
   grep -Fq "injected install failure: $package" "$TMP/install.log" || fail "$package stderr was suppressed"
   grep -Fq "Retry manually:" "$TMP/install.log" || fail "$package recovery hint missing"

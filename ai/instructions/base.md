@@ -37,6 +37,7 @@
 - Use `uv` for Python workflows.
 - In JavaScript/TypeScript repositories, honor the declared package manager and lockfile; never introduce a competing lockfile. Default new or unmarked projects to pnpm, and use Bun as package manager/runtime only when the repository targets Bun.
 - Treat mise as the owner of Node, pnpm, and Bun versions. Honor project-local mise configuration; for new JS/TS repositories, record Node and pnpm in mise and initialize pnpm package-manager metadata.
+- When interacting with Cloudflare, use the `cf` CLI unless the project has a Wrangler configuration file.
 - For stack selection in a new project or explicitly approved modernization, read `~/.dotfiles/ai/references/project-defaults.md`. Existing repositories retain their own conventions.
 
 ## Safety and Ownership

@@ -193,6 +193,16 @@ if command -v qmd >/dev/null 2>&1; then
   fi
 fi
 
+for cmd in cf cloudflared; do
+  if command -v "$cmd" >/dev/null 2>&1; then
+    pass "$cmd"
+  else
+    warn "$cmd not found"
+    info "Used for Cloudflare personal and client projects"
+    info "Install: dot (cf from mise.toml, cloudflared from Brewfile)"
+  fi
+done
+
 if command -v ffmpeg >/dev/null 2>&1; then
   pass "ffmpeg"
 else

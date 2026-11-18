@@ -27,6 +27,20 @@
       "prompts": []
     },
     {
+      "source": "git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee",
+      "extensions": [],
+      "skills": [
+        "skills/cloudflare/SKILL.md",
+        "skills/cf-cli/SKILL.md",
+        "skills/wrangler/SKILL.md",
+        "skills/workers-best-practices/SKILL.md",
+        "skills/durable-objects/SKILL.md",
+        "skills/agents-sdk/SKILL.md"
+      ],
+      "prompts": [],
+      "themes": []
+    },
+    {
       "source": "git:github.com/mitsuhiko/agent-stuff@0865c849befd2021490679f96a8dee58c84ac857",
       "extensions": [],
       "skills": [

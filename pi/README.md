@@ -95,7 +95,8 @@ The installer owns resource selection (`packages`, `skills`, `extensions`,
 keys; existing native `/model` and `/settings` preferences and runtime identity
 survive reinstalls. Native compaction/thinking/retry defaults are no longer
 repeated in the source baseline; existing explicit choices remain respected.
-It does not overwrite an existing `mcp.json` or fast-mode configuration. OAuth lives in private `auth.json` and `mcp-auth.json`, not
+It does not overwrite an existing `mcp.json` or fast-mode configuration; a fresh
+`mcp.json` starts with only the Cloudflare server. OAuth lives in private `auth.json` and `mcp-auth.json`, not
 Git. Custom agents and chains remain user-owned.
 
 Skills are shared across work and personal projects. Project-specific guidance
@@ -298,6 +299,14 @@ Retained packages:
   overrides or pinned agent models. Use native Pi children or Claude Code
   single/static-parallel runs instead; no local implementation fix is carried.
   See the [accepted upstream limitation](packages/pi-subagents/VENDORED_FROM.md#known-accepted-upstream-limitation).
+- **Cloudflare skills:** official `cloudflare/skills` pinned at
+  `5108325ecceabc899c761e07aa617b09c02445ee`; six core skills only (cloudflare,
+  cf-cli, wrangler, workers-best-practices, durable-objects, agents-sdk) to keep
+  non-Cloudflare sessions light. Add niche skills per project with
+  `npx skills add cloudflare/skills --skill <name>`. Claude Code gets the
+  Cloudflare MCP from `claude/install.sh`; Codex uses its own
+  `cloudflare@openai-curated` plugin. Do not also install these globally with
+  `npx skills --global`: Codex reads `~/.agents/skills` and would load duplicates.
 - **mitsupi:** pinned Git source `mitsuhiko/agent-stuff` at
   `0865c849befd2021490679f96a8dee58c84ac857` (manifest version still 1.6.0);
   eight selected skills only. All package extensions, prompts and themes are

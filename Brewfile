@@ -52,6 +52,7 @@ brew "libyaml"                   # YAML parsing library (fast PyYAML backend)
 
 # Cloud Storage Tools
 brew "b2-tools"                  # Backblaze B2 command-line tool
+brew "cloudflared"               # Cloudflare Tunnel connector (cf CLI lives in mise.toml)
 
 # Casks
 cask "vercel"                    # Vercel CLI for deployment and development

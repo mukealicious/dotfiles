@@ -39,6 +39,8 @@ if command -v claude >/dev/null 2>&1; then
 
   # Ensure user-scope MCP servers (idempotent - won't overwrite existing)
   claude mcp add --transport http --scope user grep_app https://mcp.grep.app 2>/dev/null || true
+  # OAuth happens on first Cloudflare tool use.
+  claude mcp add --transport http --scope user cloudflare https://mcp.cloudflare.com/mcp 2>/dev/null || true
 
   log_success "Claude Code MCP setup complete!"
 else

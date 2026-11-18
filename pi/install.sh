@@ -38,6 +38,7 @@ MIN_PI_VERSION="0.99.1"
 MITSUPI_PACKAGE="git:github.com/mitsuhiko/agent-stuff@0865c849befd2021490679f96a8dee58c84ac857"
 CLAUDE_CODE_PACKAGE="git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2"
 EMPHASIS_PACKAGE="git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02"
+CLOUDFLARE_SKILLS_PACKAGE="git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee"
 FAST_PACKAGE="npm:@benvargas/pi-openai-fast@1.1.1"
 FAST_DIR="$AGENT_DIR/npm/node_modules/@benvargas/pi-openai-fast"
 FAST_PATCH="$DOTFILES_ROOT/pi/patches/pi-openai-fast-1.1.1-policy.patch"
@@ -340,8 +341,9 @@ remove_retired_extension_link() {
 
 setup_pi_resources
 # Retired modes.json files are left untouched; native settings own selection.
+# A fresh machine starts with the Cloudflare MCP; OAuth happens on first use.
 if [ ! -e "$AGENT_DIR/mcp.json" ] && [ ! -L "$AGENT_DIR/mcp.json" ]; then
-  (umask 077; printf '%s\n' '{"mcpServers":{}}' > "$AGENT_DIR/mcp.json")
+  (umask 077; printf '%s\n' '{"mcpServers":{"cloudflare":{"url":"https://mcp.cloudflare.com/mcp"}}}' > "$AGENT_DIR/mcp.json")
 fi
 
 for extension_name in cost.ts watchdog.ts usage-footer.ts handoff.ts; do
@@ -360,6 +362,7 @@ PACKAGES="
   $MITSUPI_PACKAGE
   $CLAUDE_CODE_PACKAGE
   $EMPHASIS_PACKAGE
+  $CLOUDFLARE_SKILLS_PACKAGE
 "
 
 log_info "Installing Pi packages..."
