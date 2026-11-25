@@ -1,0 +1,126 @@
+version = 1
+
+[settings]
+update_channel = "stable"
+
+[[workspaces]]
+workspace = "A"
+monitor = "main"
+
+[[workspaces]]
+workspace = "B"
+monitor = "main"
+
+[[workspaces]]
+workspace = "C"
+monitor = "main"
+
+[[workspaces]]
+workspace = "D"
+monitor = "main"
+
+[[workspaces]]
+workspace = "E"
+monitor = "main"
+
+[[workspaces]]
+workspace = "F"
+monitor = "main"
+
+[[workspaces]]
+workspace = "G"
+monitor = "main"
+
+[[workspaces]]
+workspace = "I"
+monitor = "main"
+
+[[workspaces]]
+workspace = "M"
+monitor = "main"
+
+[[workspaces]]
+workspace = "N"
+monitor = "main"
+
+[[workspaces]]
+workspace = "O"
+monitor = "main"
+
+[[workspaces]]
+workspace = "P"
+monitor = "main"
+
+[[workspaces]]
+workspace = "Q"
+monitor = "main"
+
+[[workspaces]]
+workspace = "R"
+monitor = "main"
+
+[[workspaces]]
+workspace = "S"
+monitor = "main"
+
+[[workspaces]]
+workspace = "T"
+monitor = "main"
+
+[[workspaces]]
+workspace = "U"
+monitor = "main"
+
+[[workspaces]]
+workspace = "V"
+monitor = "main"
+
+[[workspaces]]
+workspace = "W"
+monitor = "main"
+
+[[workspaces]]
+workspace = "X"
+monitor = "main"
+
+[[workspaces]]
+workspace = "Y"
+monitor = "main"
+
+[[workspaces]]
+workspace = "Z"
+monitor = "main"
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "route"
+workspace = "R"
+
+[[rules]]
+bundle_id = "com.microsoft.teams2"
+action = "route"
+workspace = "T"
+
+[[rules]]
+bundle_id = "com.tinyspeck.slackmacgap"
+action = "route"
+workspace = "S"
+
+[[rules]]
+bundle_id = "com.microsoft.Outlook"
+action = "route"
+workspace = "O"
+
+[[rules]]
+bundle_id = "com.anthropic.claudefordesktop"
+action = "route"
+workspace = "C"
+
+[[rules]]
+bundle_id = "com.openai.codex"
+action = "route"
+workspace = "C"
+
+[[rules]]
+bundle_id = "com.1password.1password"
+action = "float"

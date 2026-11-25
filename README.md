@@ -28,7 +28,7 @@ dot -e       # Open dotfiles in editor
 | **Runtimes** | mise (Node.js, pnpm, Bun), uv (Python) |
 | **Packages** | Homebrew (Brewfile) |
 | **AI Coding** | Claude Code, OpenCode, Gemini CLI, Codex, Pi |
-| **Window Mgmt** | AeroSpace (i3-like tiling), Ice (menu bar) |
+| **Window Mgmt** | Spaceman (tiling), Ice (menu bar) |
 | **Database** | PostgreSQL 17, Redis |
 | **CLI Tools** | fzf, eza, bat, ripgrep, fd, jq, httpie, ast-grep, zoxide, shellcheck, just, ni, Flue CLI, Portless, surf-cli, RemCTL |
 
@@ -49,7 +49,7 @@ Each directory is a self-contained "topic" managing one tool or concern:
 | `macos/` | macOS system preferences |
 | `herdr/` | Herdr agent multiplexer notes |
 | `wezterm/` | WezTerm terminal config |
-| `aerospace/` | Window manager config |
+| `spaceman/` | Window manager config |
 | `fzf/` | Fuzzy finder keybindings |
 | `bun/` | Bun-specific configuration and opt-in command aliases |
 | `pnpm/` | Default JavaScript package-manager policy and aliases |

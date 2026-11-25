@@ -522,6 +522,39 @@ else
   info "Install: brew install herdr"
 fi
 
+# ── Spaceman ───────────────────────────────────────────────────
+
+header "Spaceman"
+
+if [ -d "/Applications/Spaceman.app" ]; then
+  pass "Spaceman app"
+else
+  warn "Spaceman app is not installed"
+  info "Fix: brew bundle --file $DOTFILES_ROOT/Brewfile"
+fi
+
+spaceman_config="$HOME/Library/Application Support/Spaceman/config.toml"
+if [ -f "$spaceman_config" ] && [ ! -L "$spaceman_config" ]; then
+  warn "Spaceman config.toml was saved by Spaceman Settings and is no longer linked"
+  info "Fix: $DOTFILES_ROOT/spaceman/install.sh (adopts the edits into the repository)"
+else
+  check_symlink "$DOTFILES_ROOT/spaceman/config.toml" "$spaceman_config" "Spaceman config.toml"
+fi
+
+if [ -f "$DOTFILES_ROOT/spaceman/config.toml" ] && command -v spaceman >/dev/null 2>&1; then
+  if spaceman config-check "$DOTFILES_ROOT/spaceman/config.toml" >/dev/null 2>&1; then
+    pass "Spaceman config.toml is valid"
+  else
+    fail "Spaceman config.toml is invalid"
+    info "Check: spaceman config-check $DOTFILES_ROOT/spaceman/config.toml"
+  fi
+fi
+
+if [ -d "/Applications/AeroSpace.app" ]; then
+  warn "AeroSpace is still installed and can fight Spaceman for windows"
+  info "Fix: brew uninstall --cask nikitabobko/tap/aerospace"
+fi
+
 # ── Hammerspoon ────────────────────────────────────────────────
 
 header "Hammerspoon"

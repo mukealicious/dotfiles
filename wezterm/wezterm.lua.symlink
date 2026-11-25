@@ -14,7 +14,7 @@ config.font_size = 14.0
 -- Window appearance
 config.window_decorations = "RESIZE"
 -- Workaround for macOS Tahoe WindowServer shadow bug (GPU 80%+ -- WezTerm #7271, #7275)
--- Slight opacity reduction disables shadow rendering without breaking AeroSpace tiling
+-- Slight opacity reduction disables shadow rendering without breaking window-manager tiling
 config.window_background_opacity = 0.92
 config.macos_window_background_blur = 20
 config.hide_tab_bar_if_only_one_tab = true
