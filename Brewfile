@@ -65,6 +65,6 @@ cask "wezterm"                   # GPU-accelerated terminal emulator
 cask "1password-cli"             # 1Password CLI for secrets management
 cask "orbstack"                  # Lightweight Docker Desktop alternative for containers/VMs
 cask "gcloud-cli"                # Google Cloud CLI
-cask "jordanbaird-ice"           # Menu bar manager for macOS
+cask "thaw@beta"                 # Menu bar manager (Ice fork); beta until stable supports macOS 27
 cask "anomalyco/tap/spaceman"     # Tiling window manager with stable logical windows
 cask "hammerspoon"                # Programmable macOS automation and desktop-agent glue
