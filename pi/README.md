@@ -29,7 +29,6 @@ pi update
 ai/install.sh
 dot skills
 pi/install.sh
-PI_CODING_AGENT_DIR="$HOME/.pi/agent" herdr integration install pi
 ```
 
 `dot skills` safely bootstraps or fast-forwards `~/Code/mu-stack`, then runs its
@@ -339,8 +338,7 @@ Mitsupi's edit override and `/context` are disabled. Use the native footer and
 `/session` for usage and startup diagnostics for loaded resources; automatic
 loaded-skill highlighting is retired.
 
-Local `notify.ts` is only the non-Herdr OSC notification fallback. Herdr owns
-its own integration and notifications.
+Local `notify.ts` sends an OSC 777 desktop notification when a TUI turn settles.
 
 ## Continuation and delegation
 
@@ -407,7 +405,6 @@ For installations that still have work/personal directories:
 node pi/migrate-to-native.mjs
 ai/install.sh
 pi/install.sh
-PI_CODING_AGENT_DIR="$HOME/.pi/agent" herdr integration install pi
 ```
 
 Run this separately on each machine; do not sync credentials or combine machine
@@ -454,7 +451,6 @@ node --test pi/test-migrate.mjs
 sh ai/test-install.sh
 sh ai/test-skill-doctor.sh
 node ai/test-design-skill.mjs
-sh herdr/test-install.sh
 npm --prefix pi install --package-lock=false --ignore-scripts
 npm --prefix pi run typecheck
 NODE="$(mise which -C "$PWD" node)"
@@ -472,7 +468,7 @@ explicitly test non-offline behavior. Their harness isolates HOME and mocks
 execution; keep opt-in live CLI smoke variables unset. See the audit for the
 host-versus-upstream-toolchain validation boundary.
 
-The external skill, design, watchlist, and Herdr checks use `~/Code/mu-stack` by
+The external skill, design, and watchlist checks use `~/Code/mu-stack` by
 default; set `MU_STACK_DIR` to validate another checkout. Native discovery tests
 use disposable homes, not live installers. They preserve portable provenance,
 resource, and manual-invocation assertions after extraction.

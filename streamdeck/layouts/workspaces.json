@@ -70,12 +70,6 @@
       "icon": "icons/terminal.png",
       "path": "apps/WorkspaceWezterm.app"
     },
-    "1,1": {
-      "type": "open",
-      "title": "Herdr",
-      "icon": "icons/herdr.png",
-      "path": "apps/WorkspaceHerdr.app"
-    },
     "3,1": {
       "type": "hotkey",
       "title": "SW Rec",

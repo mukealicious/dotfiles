@@ -54,8 +54,7 @@ a guarantee against deletion; shared approval and ownership rules still apply.
 
 ### Notifications and App Context
 
-Stop/Notification hooks provide sound and macOS notifications. Herdr owns its
-installed agent-state hook. The tldraw SubagentStart adapter forwards app-managed
+Stop/Notification hooks provide sound and macOS notifications. The tldraw SubagentStart adapter forwards app-managed
 context; inspect its source and the current hook settings before changing it.
 
 ## Installation

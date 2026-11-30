@@ -24,11 +24,11 @@ dot -e       # Open dotfiles in editor
 | Category | Tools |
 |----------|-------|
 | **Shell** | Fish with fzf |
-| **Terminal** | WezTerm, Herdr |
+| **Terminal** | WezTerm |
 | **Runtimes** | mise (Node.js, pnpm, Bun), uv (Python) |
 | **Packages** | Homebrew (Brewfile) |
 | **AI Coding** | Claude Code, OpenCode, Gemini CLI, Codex, Pi |
-| **Window Mgmt** | Spaceman (tiling), Ice (menu bar) |
+| **Window Mgmt** | Spaceman (tiling), Thaw (menu bar) |
 | **Database** | PostgreSQL 17, Redis |
 | **CLI Tools** | fzf, eza, bat, ripgrep, fd, jq, httpie, ast-grep, zoxide, shellcheck, just, ni, Flue CLI, Portless, surf-cli, RemCTL |
 
@@ -47,7 +47,6 @@ Each directory is a self-contained "topic" managing one tool or concern:
 | `mu-stack/` | Safe update/bootstrap of the portable skills checkout and standalone installation |
 | `homebrew/` | Homebrew installer (packages are declared in the root `Brewfile`) |
 | `macos/` | macOS system preferences |
-| `herdr/` | Herdr agent multiplexer notes |
 | `wezterm/` | WezTerm terminal config |
 | `spaceman/` | Window manager config |
 | `fzf/` | Fuzzy finder keybindings |

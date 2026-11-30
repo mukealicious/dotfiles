@@ -24,7 +24,7 @@ test('portable provenance, resources, and project-policy boundaries survive extr
     const bytes = fs.readFileSync(path.join(skills, 'writing-for-agents', file));
     assert.equal(createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'), expected, file);
   }
-  for (const file of ['write-discoverable-code/LICENSE', 'uncomplect/references/source-map.md', 'uncomplect/evals/trigger-evals.json', 'effect-service-design/references/AUDIT.md', 'effect-service-design/agents/openai.yaml', 'writing-for-agents/SKILL-MECHANICS.md', 'writing-for-agents/agents/openai.yaml', 'writing-for-agents/LICENSE', 'effect-service-design/LICENSE', 'tech-spec/LICENSE', 'herdr/references/workflows.md', 'mermaid/tools/validate.sh']) {
+  for (const file of ['write-discoverable-code/LICENSE', 'uncomplect/references/source-map.md', 'uncomplect/evals/trigger-evals.json', 'effect-service-design/references/AUDIT.md', 'effect-service-design/agents/openai.yaml', 'writing-for-agents/SKILL-MECHANICS.md', 'writing-for-agents/agents/openai.yaml', 'writing-for-agents/LICENSE', 'effect-service-design/LICENSE', 'tech-spec/LICENSE', 'mermaid/tools/validate.sh']) {
     assert.ok(fs.statSync(path.join(skills, file)).size > 0, file);
   }
   const spec = fs.readFileSync(path.join(skills, 'tech-spec/SKILL.md'), 'utf8');

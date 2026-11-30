@@ -70,7 +70,7 @@ range globally because repositories use different base branches.
 
 ## Agent-assisted review
 
-1. Open a Hunk review in a Herdr pane: `hdw`.
+1. Open a Hunk review in a terminal pane: `hdw`.
 2. In an agent pane, ask: `Use hunk-review to review this diff.`
 3. The agent can inspect the live session, navigate to relevant hunks, and add inline notes.
 

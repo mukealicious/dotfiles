@@ -161,15 +161,6 @@ review = "semantic-diff"
 notes = "Hunk workflow guidance source for ~/Code/mu-stack/skills/hunk-review/SKILL.md"
 
 [[sources]]
-id = "herdr-skill"
-repo = "herdrdev/herdr"
-path = "skills/herdr/SKILL.md"
-branch = "master"
-kind = "skill"
-review = "semantic-diff"
-notes = "Release mechanics upstream for the locally adapted ~/Code/mu-stack/skills/herdr/ skill; compare with herdr --skill"
-
-[[sources]]
 id = "remctl-skill"
 repo = "viticci/remctl"
 path = "SKILL.md"

@@ -1,6 +1,5 @@
 # Shell
 brew "fish"                      # Modern shell with built-in features
-brew "herdr"                     # Terminal-native agent multiplexer and persistent panes
 brew "starship"                  # Cross-shell prompt with git, language detection
 
 # Core Development Tools
@@ -67,4 +66,3 @@ cask "orbstack"                  # Lightweight Docker Desktop alternative for co
 cask "gcloud-cli"                # Google Cloud CLI
 cask "thaw@beta"                 # Menu bar manager (Ice fork); beta until stable supports macOS 27
 cask "anomalyco/tap/spaceman"     # Tiling window manager with stable logical windows
-cask "hammerspoon"                # Programmable macOS automation and desktop-agent glue
