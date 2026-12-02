@@ -10,3 +10,5 @@
 # Force-add if a repo intentionally shares Pi project config.
 .pi/settings.json
 .pi/sessions/
+
+**/.claude/settings.local.json
