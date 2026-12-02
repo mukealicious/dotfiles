@@ -66,9 +66,9 @@
     },
     "0,1": {
       "type": "open",
-      "title": "WezTerm",
-      "icon": "icons/terminal.png",
-      "path": "apps/WorkspaceWezterm.app"
+      "title": "Rex",
+      "icon": "icons/rex.png",
+      "path": "apps/WorkspaceRex.app"
     },
     "3,1": {
       "type": "hotkey",

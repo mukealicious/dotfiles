@@ -490,6 +490,23 @@ if [ -d "/Applications/AeroSpace.app" ]; then
   info "Fix: brew uninstall --cask nikitabobko/tap/aerospace"
 fi
 
+# ── Rex ────────────────────────────────────────────────────────
+
+header "Rex"
+
+check_symlink "$DOTFILES_ROOT/rex/init.lua" "$HOME/.config/rex/init.lua" "rex/init.lua"
+if [ -d "$HOME/Code/rex-summon/lua/rex-summon" ]; then
+  check_symlink "$HOME/Code/rex-summon/lua/rex-summon" "$HOME/.config/rex/rex-summon" "rex/rex-summon"
+fi
+if command -v rex >/dev/null 2>&1; then
+  if rex config check >/dev/null 2>&1; then
+    pass "Rex config is valid"
+  else
+    fail "Rex config is invalid"
+    info "Check: rex config check"
+  fi
+fi
+
 # ── Pi ─────────────────────────────────────────────────────────
 
 header "Pi"

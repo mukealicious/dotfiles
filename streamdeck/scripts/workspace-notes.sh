@@ -1,51 +1,41 @@
 #!/bin/sh
-# Open the Moja Glava notes project in Zed and switch to AeroSpace workspace N.
+# Open the Moja Glava notes project in Zed on Spaceman workspace N.
 #
-# Stream Deck: Page 1 — "Notes"
+# Zed has no route rule (it serves every project), so this moves the notes
+# window itself: Zed focuses the project's window, then Spaceman moves the
+# focused window to N and follows it.
+#
+# Stream Deck: "Moja Glava"
 
 set -e
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-APP="Zed"
 PROJECT="$HOME/Code/moja-glava"
-PROJECT_TITLE="moja-glava"
 WORKSPACE="N"
 
-zed_window_id() {
-  if command -v jq >/dev/null 2>&1; then
-    aerospace list-windows --all --json 2>/dev/null \
-      | jq -r --arg app "$APP" --arg project "$PROJECT_TITLE" '.[] | select(."app-name" == $app and ((."window-title" // "") | ascii_downcase | contains($project))) | ."window-id"' \
-      | head -1
-    return
-  fi
-
-  aerospace list-windows --all 2>/dev/null \
-    | awk -F '|' -v app="$APP" -v project="$PROJECT_TITLE" 'tolower($2) ~ "^[[:space:]]*" tolower(app) "[[:space:]]*$" && tolower($3) ~ tolower(project) { gsub(/[[:space:]]/, "", $1); print $1; exit }'
+zed_pid() {
+  lsappinfo info -only pid "$(lsappinfo find bundleid=dev.zed.Zed)" 2>/dev/null \
+    | sed -n 's/.*pid = \([0-9][0-9]*\).*/\1/p' | head -1
 }
 
-move_and_focus() {
-  window_id="$1"
-  [ -n "$window_id" ] || return 1
-  aerospace move-node-to-workspace "$WORKSPACE" --window-id "$window_id"
-  aerospace workspace "$WORKSPACE"
+frontmost_pid() {
+  spaceman ctl debug 2>/dev/null | jq -r '.frontmost.pid // empty'
 }
 
-WINDOW_ID=$(zed_window_id)
-if move_and_focus "$WINDOW_ID"; then
-  exit 0
-fi
+zed "$PROJECT" >/dev/null 2>&1
 
-zed -n "$PROJECT" >/dev/null 2>&1 &
-
+# Wait up to 10 seconds for Zed to take focus before moving its window. The
+# first pause lets an already-frontmost Zed raise the project's window.
 i=0
 while [ $i -lt 20 ]; do
   sleep 0.5
-  WINDOW_ID=$(zed_window_id)
-  if move_and_focus "$WINDOW_ID"; then
+  pid=$(zed_pid)
+  if [ -n "$pid" ] && [ "$pid" = "$(frontmost_pid)" ]; then
+    spaceman ctl move "$WORKSPACE" --follow >/dev/null
     exit 0
   fi
   i=$((i + 1))
 done
 
-aerospace workspace "$WORKSPACE"
+spaceman ctl switch "$WORKSPACE" >/dev/null

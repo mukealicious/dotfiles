@@ -24,7 +24,7 @@ dot -e       # Open dotfiles in editor
 | Category | Tools |
 |----------|-------|
 | **Shell** | Fish with fzf |
-| **Terminal** | WezTerm |
+| **Terminal** | Rex (WezTerm kept as a fallback) |
 | **Runtimes** | mise (Node.js, pnpm, Bun), uv (Python) |
 | **Packages** | Homebrew (Brewfile) |
 | **AI Coding** | Claude Code, OpenCode, Gemini CLI, Codex, Pi |
@@ -47,6 +47,7 @@ Each directory is a self-contained "topic" managing one tool or concern:
 | `mu-stack/` | Safe update/bootstrap of the portable skills checkout and standalone installation |
 | `homebrew/` | Homebrew installer (packages are declared in the root `Brewfile`) |
 | `macos/` | macOS system preferences |
+| `rex/` | Rex config and the rex-summon module link |
 | `wezterm/` | WezTerm terminal config |
 | `spaceman/` | Window manager config |
 | `fzf/` | Fuzzy finder keybindings |

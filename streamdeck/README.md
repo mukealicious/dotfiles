@@ -46,7 +46,7 @@ Current layout:
 | 1,0 | Codex | Open | `apps/WorkspaceCodex.app` |
 | 2,0 | Blank | — | — |
 | 3,0 | SW Mode | Hotkey | `Ctrl+Cmd+K` |
-| 0,1 | WezTerm | Open | `apps/WorkspaceWezterm.app` |
+| 0,1 | Rex | Open | `apps/WorkspaceRex.app` |
 | 1,1 | Blank | — | — |
 | 2,1 | Blank | — | — |
 | 3,1 | SW Rec | Hotkey | `Ctrl+Space` |
@@ -135,47 +135,34 @@ Paths are resolved relative to `streamdeck/` unless absolute.
 
 ## Launcher Script Pattern
 
-Each workspace launcher follows this structure:
+Launchers open an app, then show its [Spaceman](../spaceman/README.md)
+workspace. An app with a route rule in `spaceman/config.toml` lands on its
+workspace by itself, so its launcher only has to switch there:
 
 ```sh
 #!/bin/sh
 set -e
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-APP="AppName"
-WORKSPACE="X"
-
-WINDOW_ID=$(aerospace list-windows --all 2>/dev/null \
-  | grep -i "$APP" | head -1 | awk '{print $1}')
-
-if [ -n "$WINDOW_ID" ]; then
-  aerospace move-node-to-workspace "$WORKSPACE" --window-id "$WINDOW_ID"
-  aerospace workspace "$WORKSPACE"
-  exit 0
-fi
-
-open -a "$APP"
-
-i=0
-while [ $i -lt 10 ]; do
-  sleep 0.5
-  WINDOW_ID=$(aerospace list-windows --all 2>/dev/null \
-    | grep -i "$APP" | head -1 | awk '{print $1}')
-  if [ -n "$WINDOW_ID" ]; then
-    aerospace move-node-to-workspace "$WORKSPACE" --window-id "$WINDOW_ID"
-    break
-  fi
-  i=$((i + 1))
-done
-
-aerospace workspace "$WORKSPACE"
+open -b com.superlogical.rex
+spaceman ctl switch R >/dev/null
 ```
+
+| Launcher | App | Workspace | How it gets there |
+|---|---|---|---|
+| `workspace-rex.sh` | Rex | R | Route rule |
+| `workspace-codex.sh` | Codex | C | Route rule |
+| `workspace-notes.sh` | Zed (`~/Code/moja-glava`) | N | Moves the focused window |
+
+Zed serves every project, so it has no route rule. `workspace-notes.sh` opens
+the notes project, waits for Zed to be frontmost, then runs
+`spaceman ctl move N --follow`.
 
 Key details:
 
 - `export PATH` is required in `.app` context
-- AeroSpace window detection is async, so polling is expected
-- the `grep -i` match should be specific enough to find the right window
+- open apps by bundle ID (`open -b`), which survives an app being renamed
+- prefer a Spaceman route rule over moving windows from a script
 
 ## Sync Details
 
