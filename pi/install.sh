@@ -35,7 +35,6 @@ PI_PACKAGE="@earendil-works/pi-coding-agent"
 PI_BIN="$HOME/.bun/bin/pi"
 AGENT_DIR="$HOME/.pi/agent"
 MIN_PI_VERSION="0.99.1"
-MITSUPI_PACKAGE="git:github.com/mitsuhiko/agent-stuff@0865c849befd2021490679f96a8dee58c84ac857"
 CLAUDE_CODE_PACKAGE="git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2"
 EMPHASIS_PACKAGE="git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02"
 CLOUDFLARE_SKILLS_PACKAGE="git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee"
@@ -359,7 +358,6 @@ PACKAGES="
   $DOTFILES_ROOT/pi/packages/pi-exa
   $DOTFILES_ROOT/pi/packages/pi-parallel
   $DOTFILES_ROOT/pi/packages/pi-subagents
-  $MITSUPI_PACKAGE
   $CLAUDE_CODE_PACKAGE
   $EMPHASIS_PACKAGE
   $CLOUDFLARE_SKILLS_PACKAGE

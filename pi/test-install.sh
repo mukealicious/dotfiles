@@ -51,7 +51,7 @@ chmod +x "$HOME/.bun/bin/pi" "$TMP/bin/"*
 export PATH="$TMP/bin:$PATH"
 PACKAGE="$HOME/.pi/agent/git/github.com/mitsuhiko/agent-stuff"
 printf '{"name":"mitsupi","version":"1.6.0"}\n' > "$PACKAGE/package.json"
-# Retired extension code and todo history must remain untouched.
+# The retired Mitsupi checkout and todo history must remain untouched.
 printf 'inactive files extension\n' > "$PACKAGE/extensions/files.ts"
 printf 'inactive todos extension\n' > "$PACKAGE/extensions/todos.ts"
 mkdir -p "$REPO/.pi/todos"
@@ -157,7 +157,6 @@ grep -Fq 'priority requested, not server-confirmed' "$FAST_PACKAGE/extensions/in
 [ ! -L "$SETTINGS" ] || fail 'runtime settings are symlinks'
 [ ! -e "$MODES" ] || fail 'retired modes baseline created'
 jq -e '.defaultProvider == "claude-code" and .defaultModel == "claude-opus-5-5" and .defaultTools == ["+codemode"] and ([.packages[] | select(type == "string") | contains("mcp-adapter")] | any | not)' "$SETTINGS" >/dev/null || fail 'native defaults'
-jq -e '.packages[] | select(type == "object" and .source == "git:github.com/mitsuhiko/agent-stuff@0865c849befd2021490679f96a8dee58c84ac857") | .themes == [] and .prompts == [] and (.extensions == []) and (.skills | length == 8)' "$SETTINGS" >/dev/null || fail 'Mitsupi curation'
 jq -e '.packages[] | select(type == "object" and .source == "git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee") | .themes == [] and .prompts == [] and .extensions == [] and (.skills | length == 6)' "$SETTINGS" >/dev/null || fail 'Cloudflare skill curation'
 grep -Fxq "$HOME/.pi/agent install git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee" "$HOME/installs.log" || fail 'Cloudflare skills not installed'
 jq -e '(.skills | index("~/.dotfiles/.agents/skills") != null) and (.skills | index("!**/.dotfiles/.agents/skills/**") != null)' "$SETTINGS" >/dev/null || fail 'skill projection exclusion'
@@ -171,7 +170,7 @@ done
 grep -qx 'preserved connection' "$HOME/.pi/agent/sessions/handoff-connections/kept.json" || fail 'historical handoff data changed'
 [ ! -e "$HOME/.pi/agent/mcp-adapter.json" ] || fail 'adapter config created'
 [ ! -e "$HOME/forbidden-network" ] || fail 'unexpected network installer'
-jq -e '[.packages[] | (if type == "object" then .source else . end) | select(contains("mitsupi") or contains("mitsuhiko/agent-stuff"))] == ["git:github.com/mitsuhiko/agent-stuff@0865c849befd2021490679f96a8dee58c84ac857"]' "$SETTINGS" >/dev/null || fail 'duplicate or legacy Mitsupi selection'
+jq -e '[.packages[] | (if type == "object" then .source else . end) | select(contains("mitsupi") or contains("mitsuhiko/agent-stuff"))] == []' "$SETTINGS" >/dev/null || fail 'retired Mitsupi package selected'
 # Old mode data and inactive editor code must survive even if no longer valid.
 printf 'legacy mode choices\n' > "$MODES"
 printf 'retired editor, not a patch target\n' > "$PACKAGE/extensions/prompt-editor.ts"
@@ -248,7 +247,7 @@ ln -s "$HOME/custom-review.md" "$HOME/.pi/agent/prompts/review.md"
 run || fail 'install with unmanaged review prompt link'
 [ "$(readlink "$HOME/.pi/agent/prompts/review.md")" = "$HOME/custom-review.md" ] || fail 'unmanaged review prompt link changed'
 [ "$(readlink "$HOME/.pi/agent/lib")" = "$HOME/custom-lib" ] || fail 'unmanaged library link changed'
-for package in "$REPO/pi/packages/pi-exa" "$REPO/pi/packages/pi-parallel" "$REPO/pi/packages/pi-subagents" git:github.com/mitsuhiko/agent-stuff@0865c849befd2021490679f96a8dee58c84ac857 git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2 git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02 git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee; do
+for package in "$REPO/pi/packages/pi-exa" "$REPO/pi/packages/pi-parallel" "$REPO/pi/packages/pi-subagents" git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2 git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02 git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee; do
   if (PI_TEST_INSTALL_FAIL="$package" run); then fail "$package install failure reported success"; fi
   grep -Fq "injected install failure: $package" "$TMP/install.log" || fail "$package stderr was suppressed"
   grep -Fq "Retry manually:" "$TMP/install.log" || fail "$package recovery hint missing"

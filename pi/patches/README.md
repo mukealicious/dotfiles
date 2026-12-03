@@ -9,11 +9,8 @@ plain `pi update --extensions` may restore upstream files.
 |---|---|---|
 | `@benvargas/pi-openai-fast@1.1.1` | `pi-openai-fast-1.1.1-policy.patch`, then `pi-openai-fast-1.1.1-footer-status.patch`, then `pi-openai-fast-1.1.1-sol.patch` | The policy patch honors project trust, isolates agent directories, preserves explicit allowlists, surfaces config failures, saves before enabling priority, and disables immediately even when saving fails. The status patch uses Pi's native status API without replacing the footer. The Sol patch adds only `openai/gpt-6.1-sol` to default eligibility and makes `/fast status` explicit about request intent. |
 
-Mitsupi now supplies only eight selected skills. Its files/todos extensions are
-disabled, so their patches and custom patching code are deleted. Native Pi owns
-installation of the pinned Git source. Existing package files (including old
-patches) and todo history are left untouched; no patch reversal or data cleanup
-is needed for disabled extensions.
+Mitsupi is retired entirely, so it has no patches. Existing package files
+(including old patches) and todo history are left untouched.
 
 The fast npm artifact was reviewed and its registry SHA-512 integrity verified:
 `sha512-O2lCE2HsHOotJu+KTTNVLvF2EK3vbD4xiK5XwG97KEnoVifrPR4T4VSoHDOaTsnMLyf/3m8AG1nm2IWLOWyMBQ==`.
@@ -73,7 +70,7 @@ Pi and `extensions/modes.ts` own the editor/presets. Inactive installed editor
 code and existing `modes.json` files remain untouched for reference/rollback.
 
 Offline acceptance tests use the real pinned packages, with optional temporary
-`PI_FAST_PACKAGE_DIR` unpack directory / `PI_MITSUPI_PACKAGE_DIR` pinned Git checkout. Fast
+`PI_FAST_PACKAGE_DIR` unpack directory. Fast
 installer tests apply all three patches to the exact pristine source fixture documented
 in `pi/test-fixtures/README.md`; other installer fixtures may use old-side patch
 contexts. These fixtures do not replace runtime behavior tests. The installer

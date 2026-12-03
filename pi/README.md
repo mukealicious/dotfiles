@@ -306,15 +306,11 @@ Retained packages:
   Cloudflare MCP from `claude/install.sh`; Codex uses its own
   `cloudflare@openai-curated` plugin. Do not also install these globally with
   `npx skills --global`: Codex reads `~/.agents/skills` and would load duplicates.
-- **mitsupi:** pinned Git source `mitsuhiko/agent-stuff` at
-  `0865c849befd2021490679f96a8dee58c84ac857` (manifest version still 1.6.0);
-  eight selected skills only. All package extensions, prompts and themes are
-  disabled. `/files`, `/todos` and the `todo` tool are retired; their two local
-  patches and installer patching logic are removed. Existing todo files and
-  inactive package code remain untouched. Use your editor/Git/Hunk for files
-  and ordinary notes for tasks; no replacement extension is installed.
-  Upstream removed Mermaid; its previously selected skill/validator remain unchanged
-  as the frozen snapshot `~/Code/mu-stack/skills/mermaid/`, not as a package patch.
+- **mitsupi:** retired. `mitsuhiko/agent-stuff` is no longer installed or
+  selected, including its former skills (apple-mail, commit, github,
+  google-workspace, pi-share, sentry, summarize, uv). An existing checkout under
+  `~/.pi/agent/git/` and todo history are left untouched. The Mermaid skill
+  remains as the frozen snapshot `~/Code/mu-stack/skills/mermaid/`.
 
 Request code reviews directly. Independent review uses authorized harness
 delegation; there is no custom review prompt, agent, skill, PR checkout, or
@@ -454,7 +450,7 @@ node ai/test-design-skill.mjs
 npm --prefix pi install --package-lock=false --ignore-scripts
 npm --prefix pi run typecheck
 NODE="$(mise which -C "$PWD" node)"
-PI_OFFLINE=1 "$NODE" --experimental-strip-types --test pi/test-native-*.mjs pi/test-external-skills.mjs pi/test-upstream-subagents.mjs pi/test-mitsupi-policy.mjs pi/extensions/tests/*.test.ts
+PI_OFFLINE=1 "$NODE" --experimental-strip-types --test pi/test-native-*.mjs pi/test-external-skills.mjs pi/test-upstream-subagents.mjs pi/extensions/tests/*.test.ts
 PI_OFFLINE=1 "$NODE" --experimental-strip-types --test pi/packages/pi-exa/test/*.mjs pi/test-upstream-parallel.mjs
 ```
 
