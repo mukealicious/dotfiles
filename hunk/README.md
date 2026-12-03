@@ -64,8 +64,10 @@ hunk show HEAD
 
 Starting at `HEAD`, use `p` to move toward older commits. To read the branch in
 chronological order, click the oldest commit and use `n` to move forward.
-Without a configured range, the extension shows up to 20 recent commits ending
-at the reviewed commit, which may include base-branch history. Do not set the
+Without a configured range, opening an unpushed commit shows the branch's
+unpushed commits (`@{upstream}..HEAD`). A pushed commit, detached HEAD, or branch
+without an upstream falls back to up to 20 recent commits ending at the reviewed
+commit, which may include base-branch history. Do not set the
 range globally because repositories use different base branches.
 
 ## Agent-assisted review
