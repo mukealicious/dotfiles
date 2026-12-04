@@ -73,9 +73,4 @@ Offline acceptance tests use the real pinned packages, with optional temporary
 `PI_FAST_PACKAGE_DIR` unpack directory. Fast
 installer tests apply all three patches to the exact pristine source fixture documented
 in `pi/test-fixtures/README.md`; other installer fixtures may use old-side patch
-contexts. These fixtures do not replace runtime behavior tests. The installer
-performs only a read-only check of pi-subagents runtime
-packages. For missing dependencies, stop all Pi/subagent runners before manually
-running `npm_config_legacy_peer_deps=true mise exec -C "$DOTFILES_ROOT" -- npm ci --omit=dev --ignore-scripts` in
-`pi/packages/pi-subagents`; routine installer runs never rebuild the source-linked
-dependency tree. Do not refresh patches against a new release without review.
+contexts. These fixtures do not replace runtime behavior tests. Do not refresh patches against a new release without review.

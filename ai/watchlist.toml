@@ -187,11 +187,3 @@ kind = "package"
 review = "semantic-diff"
 notes = "Pinned npm:@benvargas/pi-openai-fast@1.1.1; narrow isolation patch owned by pi/patches"
 
-[[sources]]
-id = "pi-subagents"
-repo = "nicobailon/pi-subagents"
-path = ""
-branch = "main"
-kind = "package"
-review = "semantic-diff"
-notes = "Unchanged vendored pi-subagents 0.74.0 at 10694a673cb077b4d3ec6a6cfe68acb6c28b83a5; own pin/configuration, not implementation"

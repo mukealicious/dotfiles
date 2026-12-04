@@ -7,13 +7,7 @@ TMP="$(cd "$TMP" && pwd -P)"
 trap 'rm -rf "$TMP"' EXIT INT TERM
 REPO="$TMP/repo"
 export HOME="$TMP/home"
-mkdir -p "$REPO" "$HOME/.bun/bin" "$TMP/bin" "$HOME/.pi/agent/git/github.com/mitsuhiko/agent-stuff/extensions" "$REPO/pi/packages/pi-subagents/node_modules"
-for dependency_version in acorn:8.18.0 jiti:2.7.0 undici:8.10.2 yaml:2.8.3; do
-  dependency="${dependency_version%%:*}"
-  version="${dependency_version#*:}"
-  mkdir -p "$REPO/pi/packages/pi-subagents/node_modules/$dependency"
-  printf '{"name":"%s","version":"%s"}\n' "$dependency" "$version" > "$REPO/pi/packages/pi-subagents/node_modules/$dependency/package.json"
-done
+mkdir -p "$REPO" "$HOME/.bun/bin" "$TMP/bin" "$HOME/.pi/agent/git/github.com/mitsuhiko/agent-stuff/extensions"
 tar -C "$ROOT" --exclude=node_modules -cf - pi lib | tar -C "$REPO" -xf -
 fail() { echo "FAIL: $*" >&2; exit 1; }
 mkdir -p "$HOME/Code/mu-stack/skills/portable"
@@ -21,10 +15,6 @@ printf '%s\n' '{"name":"mu-stack","pi":{"skills":["./skills"],"extensions":[],"p
 printf '%s\n' '---' 'name: portable' 'description: Portable fixture' '---' 'Guidance' > "$HOME/Code/mu-stack/skills/portable/SKILL.md"
 # Exact upstream bytes exercise the unmodified installer's production digest checks.
 FAST_FIXTURE="$ROOT/pi/test-fixtures/pi-openai-fast-1.1.1-pristine-index.ts"
-cp "$REPO/pi/packages/pi-subagents/node_modules/acorn/package.json" "$TMP/acorn.package.json"
-cp "$REPO/pi/packages/pi-subagents/node_modules/jiti/package.json" "$TMP/jiti.package.json"
-cp "$REPO/pi/packages/pi-subagents/node_modules/undici/package.json" "$TMP/undici.package.json"
-cp "$REPO/pi/packages/pi-subagents/node_modules/yaml/package.json" "$TMP/yaml.package.json"
 cat > "$HOME/.bun/bin/pi" <<'EOF'
 #!/bin/sh
 if [ "$1" = --version ]; then echo "${PI_FAKE_VERSION:-0.99.1}"; exit; fi
@@ -93,24 +83,6 @@ if run; then fail 'unknown root-policy context accepted'; fi
 cmp "$TMP/fast.unknown-root" "$FAST_PACKAGE/extensions/index.ts" || fail 'partial patch context was modified'
 [ ! -e "$HOME/.pi/agent/settings.json" ] || fail 'root-policy guard mutated settings'
 cp "$TMP/fast.original" "$FAST_PACKAGE/extensions/index.ts"
-# Dependency readiness fails before any profile settings or links are materialized.
-mv "$REPO/pi/packages/pi-subagents/node_modules" "$TMP/subagents-node-modules"
-if run; then fail 'missing runtime dependencies reported success'; fi
-grep -Fq 'Stop all Pi/subagent runners' "$TMP/install.log" || fail 'missing dependency stop-runner instruction'
-grep -Fq -- "-- npm --prefix $REPO/pi/packages/pi-subagents ci --omit=dev --ignore-scripts" "$TMP/install.log" || fail 'dependency recovery command lacks explicit npm prefix'
-[ ! -e "$HOME/.pi/agent/settings.json" ] || fail 'dependency preflight ran after settings mutation'
-[ ! -e "$HOME/.pi/agent/extensions/notify.ts" ] || fail 'dependency preflight ran after extension mutation'
-cmp "$TMP/fast.original" "$FAST_PACKAGE/extensions/index.ts" || fail 'dependency preflight ran after fast package mutation'
-[ ! -e "$HOME/installs.log" ] || fail 'dependency preflight ran after package installation'
-[ ! -e "$HOME/npm.log" ] || fail 'dependency preflight invoked npm'
-mkdir -p "$REPO/pi/packages/pi-subagents"
-mv "$TMP/subagents-node-modules" "$REPO/pi/packages/pi-subagents/node_modules"
-printf '{"name":"acorn","version":"0.0.0"}\n' > "$REPO/pi/packages/pi-subagents/node_modules/acorn/package.json"
-if run; then fail 'wrong runtime dependency version reported success'; fi
-grep -Fq 'does not match the lockfile' "$TMP/install.log" || fail 'wrong dependency diagnostic'
-[ ! -e "$HOME/.pi/agent/settings.json" ] || fail 'wrong dependency preflight ran after settings mutation'
-cmp "$TMP/fast.original" "$FAST_PACKAGE/extensions/index.ts" || fail 'wrong dependency preflight ran after fast package mutation'
-printf '{"name":"acorn","version":"8.18.0"}\n' > "$REPO/pi/packages/pi-subagents/node_modules/acorn/package.json"
 mv "$HOME/Code/mu-stack/package.json" "$TMP/mu-stack.package.json"
 if run; then fail 'missing mu-stack package accepted'; fi
 grep -Fq 'skills-only mu-stack checkout' "$TMP/install.log" || fail 'missing mu-stack diagnostic'
@@ -143,7 +115,7 @@ MODES="$HOME/.pi/agent/modes.json"
 MODELS="$HOME/.pi/agent/models.json"
 [ ! -e "$MODELS" ] || fail 'installer created competing native priority policy'
 jq -e '.packages | index("npm:@benvargas/pi-openai-fast@1.1.1") != null and index("~/.dotfiles/pi/packages/pi-openai-fast") == null' "$SETTINGS" >/dev/null || fail 'fast package pin'
-jq -e '.packages[] | select(type == "object" and .source == "~/.dotfiles/pi/packages/pi-subagents") | .skills == ["skills/pi-subagents/SKILL.md"] and .prompts == []' "$SETTINGS" >/dev/null || fail 'upstream subagent resource selection'
+jq -e '[.packages[] | (if type == "object" then .source else . end) | select(contains("pi-subagents"))] == []' "$SETTINGS" >/dev/null || fail 'retired pi-subagents package selected'
 jq -e '[.packages[] | select(type == "object" and .source == "~/Code/mu-stack")] | length == 1 and (.[0] | .extensions == [] and .prompts == [] and .themes == [])' "$SETTINGS" >/dev/null || fail 'mu-stack skills-only selection'
 jq -e '.skills | index("~/skills/tldraw-offline") != null' "$SETTINGS" >/dev/null || fail 'external tldraw skill lost'
 jq -e '.subagents.agentOverrides == null' "$SETTINGS" >/dev/null || fail 'unexpected custom agent overrides'
@@ -247,14 +219,11 @@ ln -s "$HOME/custom-review.md" "$HOME/.pi/agent/prompts/review.md"
 run || fail 'install with unmanaged review prompt link'
 [ "$(readlink "$HOME/.pi/agent/prompts/review.md")" = "$HOME/custom-review.md" ] || fail 'unmanaged review prompt link changed'
 [ "$(readlink "$HOME/.pi/agent/lib")" = "$HOME/custom-lib" ] || fail 'unmanaged library link changed'
-for package in "$REPO/pi/packages/pi-exa" "$REPO/pi/packages/pi-parallel" "$REPO/pi/packages/pi-subagents" git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2 git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02 git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee; do
+for package in "$REPO/pi/packages/pi-exa" "$REPO/pi/packages/pi-parallel" git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2 git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02 git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee; do
   if (PI_TEST_INSTALL_FAIL="$package" run); then fail "$package install failure reported success"; fi
   grep -Fq "injected install failure: $package" "$TMP/install.log" || fail "$package stderr was suppressed"
   grep -Fq "Retry manually:" "$TMP/install.log" || fail "$package recovery hint missing"
 done
 [ ! -e "$HOME/forbidden-network" ] || fail 'unexpected network installer'
-for dependency in acorn jiti undici yaml; do
-  cmp "$TMP/$dependency.package.json" "$REPO/pi/packages/pi-subagents/node_modules/$dependency/package.json" || fail "dependency changed: $dependency"
-done
 cmp "$TMP/fast-config" "$HOME/.pi/agent/extensions/pi-openai-fast.json" || fail 'dependency failure changed fast config'
 echo 'Native Pi installer tests passed'

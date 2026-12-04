@@ -56,34 +56,3 @@ for (const tools of [undefined, [], ['./fixture.ts'], ['read', './fixture.ts'], 
     }
   });
 }
-
-test('real orchestration tools stay direct but cannot be called through codemode', async () => {
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'pi-orchestration-exposure-'));
-  const previous = process.env.PI_CODING_AGENT_DIR;
-  let session;
-  try {
-    process.env.PI_CODING_AGENT_DIR = cwd;
-    const settingsManager = SettingsManager.inMemory({});
-    const loader = new DefaultResourceLoader({ cwd, agentDir: cwd, settingsManager,
-      noExtensions: true, noSkills: true, noThemes: true, noPromptTemplates: true,
-      additionalExtensionPaths: [
-        path.resolve('pi/packages/pi-subagents/index.ts'),
-      ],
-    });
-    await loader.reload();
-    assert.deepEqual(loader.getExtensions().errors, []);
-    const definitions = loader.getExtensions().extensions.flatMap(e => [...e.tools.values()].map(t => t.definition));
-    assert.equal(definitions.find(t => t.name === 'subagent')?.exposure, 'model-only');
-    for (const name of ['handoff_control', 'handoff_accept']) assert.ok(!definitions.some(t => t.name === name));
-    const modelRuntime = await ModelRuntime.create({ credentials: new InMemoryCredentialStore(), modelsPath: null, allowModelNetwork: false });
-    ({ session } = await createAgentSession({ cwd, agentDir: cwd, modelRuntime,
-      model: modelRuntime.getModels()[0], resourceLoader: loader, settingsManager, sessionManager: SessionManager.inMemory() }));
-    assert.ok(session.getActiveToolNames().includes('subagent'));
-    assert.ok(!session.getCallableToolNames().includes('subagent'));
-  } finally {
-    session?.dispose();
-    if (previous === undefined) delete process.env.PI_CODING_AGENT_DIR;
-    else process.env.PI_CODING_AGENT_DIR = previous;
-    fs.rmSync(cwd, { recursive: true, force: true });
-  }
-});

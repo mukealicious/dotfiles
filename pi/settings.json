@@ -22,11 +22,6 @@
     "git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2",
     "git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02",
     {
-      "source": "~/.dotfiles/pi/packages/pi-subagents",
-      "skills": ["skills/pi-subagents/SKILL.md"],
-      "prompts": []
-    },
-    {
       "source": "git:github.com/cloudflare/skills@5108325ecceabc899c761e07aa617b09c02445ee",
       "extensions": [],
       "skills": [

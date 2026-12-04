@@ -22,7 +22,7 @@ describe("parseManifestText", () => {
   test("parses the checked-in watchlist manifest", async () => {
     const sources = parseManifestText(await Bun.file(join(repoRoot, "ai", "watchlist.toml")).text());
 
-    expect(sources.map((source) => source.id)).toContain("pi-subagents");
+    expect(sources.map((source) => source.id)).toContain("hunk-review");
     expect(sources.map((source) => source.id)).toContain("pi-openai-fast");
   });
 

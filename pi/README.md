@@ -11,9 +11,8 @@ the `deep` mode. Native MCP and native codemode are enabled. Use `pi` or `pi-pri
   resources or native preferences.
 - **Connections/credentials:** read [Native MCP and codemode](#native-mcp-and-codemode)
   before changing MCP setup; credentials stay machine-local.
-- **Delegation:** after operator authorization, read
-  [Continuation and delegation](#continuation-and-delegation) and the matching
-  upstream `pi-subagents` skill before launching children.
+- **Delegation:** read [Continuation and delegation](#continuation-and-delegation);
+  orchestration uses Rex panes, not an in-harness subagent tool.
 - **Customization/patches:** read [CUSTOMIZATION-AUDIT.md](CUSTOMIZATION-AUDIT.md)
   before changing ownership boundaries, and [patches/README.md](patches/README.md)
   before changing or applying package patches.
@@ -44,18 +43,7 @@ settings. It never fetches, updates, or runs the package installer.
 `dot skills` during the initial extraction cutover; unrelated links and files
 remain untouched. Later skill updates need only `dot skills`.
 
-Requires Pi 0.99.1 or later. Before first setup, or when the reviewed subagent
-lockfile changes, stop all Pi/subagent runners and prepare its runtime dependencies:
-
-```sh
-npm_config_legacy_peer_deps=true mise exec -C ~/.dotfiles -- npm --prefix ~/.dotfiles/pi/packages/pi-subagents ci --omit=dev --ignore-scripts
-```
-
-Routine `pi/install.sh` only checks dependency manifest versions against the
-reviewed lockfile; it never rebuilds this shared live directory. Missing or
-mismatched dependencies stop setup with the recovery command. This is a readiness
-check, not a full dependency-integrity scan. Required package-install failures
-also stop setup and retain their diagnostics rather than reporting completion.
+Requires Pi 0.99.1 or later.
 
 On a new machine, install Pi with:
 
@@ -178,7 +166,7 @@ rather than provider fallback.
 Fable 5.2 is included on Claude Max (up to 50% of weekly limits); on Pro it
 would bill pay-as-you-go usage credits. If the plan drops back to Pro, change
 `deep` to `claude-code`/`claude-opus-5-5` at `xhigh`. Use Fable as the planner/orchestrator for major refactors, architecture, and leading
-subagents, with Opus 5.5 as the worker.
+Rex-orchestrated children, with Opus 5.5 as the worker.
 
 **Fallback guard.** Pi decides provider availability from a startup auth check;
 for `claude-code` that is `claude auth status`. One failed or slow check makes
@@ -246,8 +234,6 @@ conflicting auth/backend overrides are rejected.
 Model discovery sends no conversation or generation request, but permits Claude
 Code catalog/feature-flag traffic and telemetry. Set `DISABLE_TELEMETRY=1` to opt
 out (possibly reducing the catalog). Conversation workers disable telemetry.
-This provider is not automatically injected into foreground subagents; configure
-its extension explicitly when authorizing children that need it.
 
 Retained packages:
 
@@ -288,16 +274,6 @@ Retained packages:
   adds a ~1,500-token `reply_style` prompt section; set `PI_EMPHASIS_GUIDANCE=0`
   to keep rendering without it, or `PI_EMPHASIS_PILL_ICONS=0` and
   `PI_EMPHASIS_ROUND_CAPS=0` for plain chips.
-- **pi-subagents@0.74.0:** unchanged upstream source pinned at
-  `10694a673cb077b4d3ec6a6cfe68acb6c28b83a5`, including its matching orchestration
-  skill. Package prompts and the optional council skill are not auto-loaded.
-  Read its [README](packages/pi-subagents/README.md) for supported workflows and
-  [provenance](packages/pi-subagents/VENDORED_FROM.md) when reviewing the pin or
-  accepted limitations.
-  **Known limitation:** Claude Code async dynamic fanout fails with model/effort
-  overrides or pinned agent models. Use native Pi children or Claude Code
-  single/static-parallel runs instead; no local implementation fix is carried.
-  See the [accepted upstream limitation](packages/pi-subagents/VENDORED_FROM.md#known-accepted-upstream-limitation).
 - **Cloudflare skills:** official `cloudflare/skills` pinned at
   `5108325ecceabc899c761e07aa617b09c02445ee`; six core skills only (cloudflare,
   cf-cli, wrangler, workers-best-practices, durable-objects, agents-sdk) to keep
@@ -312,8 +288,8 @@ Retained packages:
   `~/.pi/agent/git/` and todo history are left untouched. The Mermaid skill
   remains as the frozen snapshot `~/Code/mu-stack/skills/mermaid/`.
 
-Request code reviews directly. Independent review uses authorized harness
-delegation; there is no custom review prompt, agent, skill, PR checkout, or
+Request code reviews directly. Independent review uses a Rex-orchestrated child
+when delegation is requested; there is no custom review prompt, agent, skill, PR checkout, or
 automatic fix loop. `/answer`,
 `/btw`, `/loop`, the UV bash override and whimsical indicator are not loaded.
 Native bash plus shared `uv` instructions replace interception; this is policy,
@@ -339,59 +315,17 @@ Local `notify.ts` sends an OSC 777 desktop notification when a TUI turn settles.
 ## Continuation and delegation
 
 Use native `/compact`, `/tree`, `/fork` and session resume for conversation
-continuity. Use codemode to compose ordinary tool calls and upstream subagent
-workflows for authorized multi-step, multi-agent work. The parent remains
-responsible for integration and validation; no local orchestration wrapper is
-needed.
+continuity, and codemode to compose ordinary tool calls.
 
-The custom `/handoff`, `/handoffs`, `handoff_control`, `handoff_accept` and shared
-handoff skill are retired. Automatic document-to-branch continuation and the
-backlink UI are intentionally removed, not reimplemented through codemode.
-Existing documents, session entries and connection files remain untouched and
-can be inspected as historical data.
+Delegation runs through Rex; the Pi instruction appendix
+(`pi/instructions/appendix.md`, Delegation) owns the pattern. Claude Code and
+the ChatGPT/Codex apps keep their built-in agents.
 
-Use subagents only when the operator authorizes delegation; otherwise work
-directly in the parent. Use the matching upstream skill and `action: "list"` before
-execution. Upstream owns the implementation, schema, lifecycle and discovery;
-we own the reviewed source pin, dependencies and supported personal configuration.
-Do not restore old resolver/lifecycle patches to satisfy retired fork tests.
-
-No custom advisor/research/review roles or scout/worker overrides are shipped.
-Built-in agents use upstream defaults; this does not guarantee parent-model
-inheritance. Inspect available roles and models before delegation. The upstream
-`evidence-auditor` requires pi-web-access, which this setup does not install.
-Existing runtime/project overrides remain user-owned. On older installations,
-removing source defaults alone does not erase previously installed overrides;
-remove the old scout/worker entries deliberately if they are no longer wanted.
-
-Foreground children are in-process SDK sessions; background children use a detached
-runner. Foreground children do not inherit ambient extensions. Configure required
-providers explicitly in an agent's `extensions`/`subagentOnlyExtensions`, or use
-upstream's background conventions. `subagent` remains model-only, not
-codemode-callable: launch its workflow directly rather than wrapping it in a
-codemode script.
-
-**Accepted discovery/trust differences:** upstream uses its own delegated skill
-and agent discovery, not our former native parity adapter. It can discover package
-skills despite a native `skills: []` filter and project agents without consulting
-native project trust. Child execution forwards parent trust, including alternate
-cwd cases; it does not retain the fork's independent saved-trust lookup. Manual-only
-skills are filtered from child injection. Do not treat native resource filtering or
-project trust as a sandbox for upstream discovery.
-
-Upstream workflow scripts, management, background status/recovery, intercom and
-worktrees use their supported conventions. Old saved chains and active-run files
-are preserved, not migrated or promised compatible. Management no longer has the
-fork's managed-link protection; user-defined agents remain runtime-owned. Optional
-`disabledFeatures` in `~/.pi/agent/extensions/subagent/config.json` can disable
-agent management or workflow scripts (the latter enables simpler chain/tasks
-inputs); no compatibility adapter is installed. See upstream
-[configuration](packages/pi-subagents/docs/configuration.md) and
-[agents](packages/pi-subagents/docs/agents.md).
-
-Restart Pi after this source-linked cutover before launching children. The outgoing
-fork snapshot is retained under `~/.pi/backups/`; historical handoff receipts
-remain on disk despite retirement of their custom tools.
+`pi-subagents` is retired: the vendored package, its dependency check, skill,
+tests and watchlist entry are removed. Runtime `subagents.*` keys in
+`~/.pi/agent/settings.json`, `~/.pi/agent/extensions/subagent/` and old run
+artifacts are user data and are left untouched. The custom `/handoff` tools were
+retired earlier; existing handoff documents remain historical data.
 
 ## One-time consolidation
 
@@ -404,7 +338,7 @@ pi/install.sh
 ```
 
 Run this separately on each machine; do not sync credentials or combine machine
-histories. Stop Pi/subagent runners before switching that machine, and keep the
+histories. Stop running Pi sessions before switching that machine, and keep the
 old directories for manual recovery. This is a one-time cutover, not ongoing
 compatibility with work/personal profiles.
 
@@ -450,19 +384,9 @@ node ai/test-design-skill.mjs
 npm --prefix pi install --package-lock=false --ignore-scripts
 npm --prefix pi run typecheck
 NODE="$(mise which -C "$PWD" node)"
-PI_OFFLINE=1 "$NODE" --experimental-strip-types --test pi/test-native-*.mjs pi/test-external-skills.mjs pi/test-upstream-subagents.mjs pi/extensions/tests/*.test.ts
+PI_OFFLINE=1 "$NODE" --experimental-strip-types --test pi/test-native-*.mjs pi/test-external-skills.mjs pi/extensions/tests/*.test.ts
 PI_OFFLINE=1 "$NODE" --experimental-strip-types --test pi/packages/pi-exa/test/*.mjs pi/test-upstream-parallel.mjs
 ```
-
-Run upstream's full suites in a disposable copy named `pi-subagents`, with its
-unchanged lockfile and `npm ci --ignore-scripts --legacy-peer-deps`. Do not install
-its development Pi peers into the production vendor tree. Invoke mise Node 24
-explicitly using upstream's `test:unit`/`test:integration` flags, adding
-`--test-concurrency=8`. On macOS use `TMPDIR=/private/tmp` (short canonical socket
-paths); leave `PI_OFFLINE` unset for these suites because npm-discovery fixtures
-explicitly test non-offline behavior. Their harness isolates HOME and mocks
-execution; keep opt-in live CLI smoke variables unset. See the audit for the
-host-versus-upstream-toolchain validation boundary.
 
 The external skill, design, and watchlist checks use `~/Code/mu-stack` by
 default; set `MU_STACK_DIR` to validate another checkout. Native discovery tests

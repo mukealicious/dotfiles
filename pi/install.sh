@@ -116,27 +116,8 @@ check_pi_version() {
   log_success "Pi $pi_version supports native MCP and ChatGPT login"
 }
 
-check_subagents_dependencies() {
-  # This is intentionally read-only: npm ci would replace dependencies also
-  # used by active runner processes through the source-linked package tree.
-  SUBAGENTS_NODE_MODULES="$DOTFILES_ROOT/pi/packages/pi-subagents/node_modules"
-  for dependency in acorn jiti undici yaml; do
-    dependency_dir="$SUBAGENTS_NODE_MODULES/$dependency"
-    expected_version="$(jq -r --arg package "node_modules/$dependency" '.packages[$package].version // empty' "$DOTFILES_ROOT/pi/packages/pi-subagents/package-lock.json")"
-    if [ ! -f "$dependency_dir/package.json" ] || [ -z "$expected_version" ] \
-      || ! jq -e --arg name "$dependency" --arg version "$expected_version" '.name == $name and .version == $version' "$dependency_dir/package.json" >/dev/null 2>&1; then
-      log_error "pi-subagents dependency is missing or does not match the lockfile: $dependency_dir"
-      log_hint "Stop all Pi/subagent runners, then refresh dependencies manually: npm_config_legacy_peer_deps=true mise exec -C $DOTFILES_ROOT -- npm --prefix $DOTFILES_ROOT/pi/packages/pi-subagents ci --omit=dev --ignore-scripts"
-      exit 1
-    fi
-  done
-}
-
-# Reject a broken source-linked dependency tree before settings, links, or
-# package resources are changed. This check never writes into node_modules.
 check_pi_version
 if [ "$FAST_ONLY" != "true" ]; then
-  check_subagents_dependencies
   # Local skills-only package selection needs no pi install, fetch, or sync.
   # Refuse a missing or broadened package before changing runtime resources.
   . "$DOTFILES_ROOT/pi/skill-package.sh"
@@ -357,7 +338,6 @@ fi
 PACKAGES="
   $DOTFILES_ROOT/pi/packages/pi-exa
   $DOTFILES_ROOT/pi/packages/pi-parallel
-  $DOTFILES_ROOT/pi/packages/pi-subagents
   $CLAUDE_CODE_PACKAGE
   $EMPHASIS_PACKAGE
   $CLOUDFLARE_SKILLS_PACKAGE
