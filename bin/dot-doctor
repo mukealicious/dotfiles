@@ -516,7 +516,8 @@ else
   fail "Pi launcher cannot start"
   info "Check the mise-managed Node and Pi installation"
 fi
-if jq -e '.defaultProvider == "openai" and (.packages | all(.[]; (if type == "string" then . else .source end) | contains("pi-mcp-adapter") | not))' "$HOME/.pi/agent/settings.json" >/dev/null 2>&1; then
+expected_pi_provider="$(jq -r '.defaultProvider // empty' "$DOTFILES_ROOT/pi/settings.json" 2>/dev/null || true)"
+if [ -n "$expected_pi_provider" ] && jq -e --arg provider "$expected_pi_provider" '.defaultProvider == $provider and (.packages | all(.[]; (if type == "string" then . else .source end) | contains("pi-mcp-adapter") | not))' "$HOME/.pi/agent/settings.json" >/dev/null 2>&1; then
   pass "Unified Pi settings with native MCP"
 else
   warn "Pi settings need consolidation"
