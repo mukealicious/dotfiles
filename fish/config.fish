@@ -30,14 +30,13 @@ end
 # Dotfiles wrappers intentionally sit above runtime package bins. Do not call
 # fish_add_path here: it would re-promote Homebrew above mise. Rebuild PATH
 # locally so wrappers win while mise remains the runtime/package-manager owner.
-set -l dotfiles_bin ~/.dotfiles/bin
-set -l runtime_path
-for path_entry in $PATH
-    if test "$path_entry" != "$dotfiles_bin"
-        set -a runtime_path "$path_entry"
-    end
+# mise hook-env re-prepends its tool bins on prompt/cd, so reapply after it.
+function __dotfiles_bin_first --on-event fish_prompt --on-event fish_preexec --on-variable PWD
+    set -l dotfiles_bin ~/.dotfiles/bin
+    test "$PATH[1]" = "$dotfiles_bin"; and return
+    set -gx PATH "$dotfiles_bin" (string match -v -- "$dotfiles_bin" $PATH)
 end
-set -gx PATH "$dotfiles_bin" $runtime_path
+__dotfiles_bin_first
 
 # Navigation
 alias d 'cd ~/Desktop'
