@@ -55,7 +55,6 @@ brew "cloudflared"               # Cloudflare Tunnel connector (cf CLI lives in 
 
 # Casks
 cask "vercel"                    # Vercel CLI for deployment and development
-cask "microsoft-edge"           # Surf agent browser; personal Brave remains separate
 cask "codex"                     # OpenAI's coding agent
 cask "claude-code"               # Claude AI coding assistant CLI
 cask "zed"                       # Primary code editor

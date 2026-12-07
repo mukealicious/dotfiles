@@ -5,7 +5,8 @@ and `surf-edge` use `/tmp/surf-edge.sock`. Personal Brave stays separate.
 
 ## Install / repair
 
-1. Install dependencies:
+1. Install dependencies. Edge is installed per machine (not in the Brewfile);
+   `surf/install.sh` and `dot doctor` skip Surf where Edge is absent.
 
    ```sh
    brew install --cask microsoft-edge

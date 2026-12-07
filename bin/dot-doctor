@@ -389,11 +389,10 @@ case "$(uname -s)" in
   Darwin)
     if [ -x "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge" ]; then
       pass "Microsoft Edge Surf app"
+      check_surf_manifest "Microsoft Edge" "$HOME/Library/Application Support/Microsoft Edge/NativeMessagingHosts/surf.browser.host.json" "/tmp/surf-edge.sock"
     else
-      fail "Microsoft Edge Surf app missing"
-      info "Fix: brew install --cask microsoft-edge"
+      info "Microsoft Edge not installed on this machine; Surf lane checks skipped"
     fi
-    check_surf_manifest "Microsoft Edge" "$HOME/Library/Application Support/Microsoft Edge/NativeMessagingHosts/surf.browser.host.json" "/tmp/surf-edge.sock"
     ;;
   Linux)
     check_surf_manifest "Microsoft Edge" "$HOME/.config/microsoft-edge/NativeMessagingHosts/surf.browser.host.json" "/tmp/surf-edge.sock"

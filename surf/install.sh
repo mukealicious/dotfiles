@@ -62,6 +62,11 @@ fi
 
 case "$(uname -s)" in
   Darwin)
+    # Edge is installed per machine, not by the Brewfile.
+    if [ ! -d "/Applications/Microsoft Edge.app" ]; then
+      log_info "Microsoft Edge not installed; skipping Surf lane setup"
+      exit 0
+    fi
     WRAPPER_DIR="$HOME/Library/Application Support/surf-cli-dotfiles"
     retired_manifest="$HOME/Library/Application Support/Google/Chrome/NativeMessagingHosts/surf.browser.host.json"
     edge_manifest_dir="$HOME/Library/Application Support/Microsoft Edge/NativeMessagingHosts"
