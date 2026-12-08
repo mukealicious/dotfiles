@@ -4,6 +4,6 @@
 
 ### Delegation
 
-- Work directly unless the user asks for delegation. Then orchestrate with Rex (load the `rex` skill): choose the session, tab, and split layout that fits the work, and run each child as a headless agent (`pi -p`, `claude -p`, `codex exec`) in its own kept-open terminal.
+- Work directly unless the user asks for delegation. Then orchestrate with Rex: arrange children in tabs or split panes, and start each as an interactive agent with its task as the opening prompt (`pi "…"`, `claude "…"`, `codex "…"`).
 - Give each concurrent writer its own `git worktree`.
-- Name a result file in each child's task. `rex wait` on the child's block returns its exit status; then read the file, integrate, and validate.
+- Name a result file in each child's task, written as its final act. The child is done when that file exists; check every few minutes and report progress from `rex capture`. Then read the file, integrate, and validate, and leave the child's tab open.
