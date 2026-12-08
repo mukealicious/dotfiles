@@ -1,4 +1,4 @@
-theme = "graphite"
+theme = "terminal"
 mode = "auto"
 watch = false
 exclude_untracked = false
