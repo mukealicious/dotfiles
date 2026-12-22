@@ -49,7 +49,7 @@ version = "1.0.0-beta.20"
 backend = "npm:cf"
 
 [[tools."npm:neonctl"]]
-version = "9.10.1"
+version = "9.12.0"
 backend = "npm:neonctl"
 
 [[tools."npm:opensrc"]]
