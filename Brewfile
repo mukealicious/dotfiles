@@ -56,7 +56,7 @@ brew "cloudflared"               # Cloudflare Tunnel connector (cf CLI lives in 
 # Casks
 cask "vercel"                    # Vercel CLI for deployment and development
 cask "codex"                     # OpenAI's coding agent
-cask "claude-code"               # Claude AI coding assistant CLI
+cask "claude-code@latest"        # Claude Code CLI; backs Pi's claude-code provider (latest track gets new models first)
 cask "zed"                       # Primary code editor
 cask "ollama-app"                # Local LLM runner for QMD embeddings
 cask "wezterm"                   # GPU-accelerated terminal emulator
