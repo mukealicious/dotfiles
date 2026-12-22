@@ -5,9 +5,9 @@ import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-a
 // Ladder follows Anthropic's guidance: raise Opus effort before moving up a model.
 // deep uses Fable (included on Claude Max) as planner/orchestrator.
 const modes = [
-  { name: "light", provider: "claude-code", model: "claude-sonnet-5-5", thinking: "medium" },
-  { name: "default", provider: "claude-code", model: "claude-opus-5-5", thinking: "medium" },
-  { name: "high", provider: "claude-code", model: "claude-opus-5-5", thinking: "high" },
+  { name: "light", provider: "claude-code", model: "claude-sonnet-5-6", thinking: "medium" },
+  { name: "default", provider: "claude-code", model: "claude-opus-5-6", thinking: "medium" },
+  { name: "high", provider: "claude-code", model: "claude-opus-5-6", thinking: "high" },
   { name: "deep", provider: "claude-code", model: "claude-fable-5-2", thinking: "high" },
 ] as const;
 

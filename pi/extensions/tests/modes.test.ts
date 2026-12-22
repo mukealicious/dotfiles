@@ -12,7 +12,7 @@ function harness() {
   const notices: { message: string; type: string }[] = [];
   const changes: string[] = [];
   const state = {
-    model: { provider: "claude-code", id: "claude-opus-5-5" } as Model,
+    model: { provider: "claude-code", id: "claude-opus-5-6" } as Model,
     thinking: "medium", idle: true, hasUI: true, available: true, authenticated: true,
     selection: undefined as string | undefined, options: [] as string[], title: "",
     clamp: undefined as string | undefined, failure: undefined as Error | undefined,
@@ -54,9 +54,9 @@ function harness() {
 }
 
 const expected = [
-  ["light", "claude-code", "claude-sonnet-5-5", "medium"],
-  ["default", "claude-code", "claude-opus-5-5", "medium"],
-  ["high", "claude-code", "claude-opus-5-5", "high"],
+  ["light", "claude-code", "claude-sonnet-5-6", "medium"],
+  ["default", "claude-code", "claude-opus-5-6", "medium"],
+  ["high", "claude-code", "claude-opus-5-6", "high"],
   ["deep", "claude-code", "claude-fable-5-2", "high"],
 ];
 for (const [name, provider, model, thinking] of expected) {
@@ -85,14 +85,14 @@ test('cycling derives current state from native model/thinking, including manual
   h.state.model = { provider: "claude-code", id: "claude-fable-5-2" };
   h.state.thinking = "high";
   await h.shortcut();
-  assert.equal(h.state.model.id, "claude-sonnet-5-5");
+  assert.equal(h.state.model.id, "claude-sonnet-5-6");
   h.state.model = { provider: "other", id: "claude-fable-5-2" };
   await h.shortcut();
-  assert.equal(h.state.model.id, "claude-sonnet-5-5");
-  h.state.model = { provider: "claude-code", id: "claude-opus-5-5" };
+  assert.equal(h.state.model.id, "claude-sonnet-5-6");
+  h.state.model = { provider: "claude-code", id: "claude-opus-5-6" };
   h.state.thinking = "xhigh";
   await h.shortcut();
-  assert.equal(h.state.model.id, "claude-sonnet-5-5", "unmatched effort is custom, not default");
+  assert.equal(h.state.model.id, "claude-sonnet-5-6", "unmatched effort is custom, not default");
 });
 test('native selector reports current mode, supports cancellation, and applies a selection', async () => {
   const h = harness();
@@ -129,7 +129,7 @@ test('overlapping requests cannot interleave model and thinking changes', async 
   await h.command("deep");
   release();
   await first;
-  assert.deepEqual(h.changes, ["model:claude-sonnet-5-5", "thinking:medium"]);
+  assert.deepEqual(h.changes, ["model:claude-sonnet-5-6", "thinking:medium"]);
   assert.ok(h.notices.some(n => n.type === "warning"));
 });
 test('native thinking clamping is reported instead of claiming exact preset success', async () => {

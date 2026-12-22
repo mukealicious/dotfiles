@@ -1,6 +1,6 @@
 # Pi
 
-One everyday environment at `~/.pi/agent`, defaulting to Claude Opus 5.5
+One everyday environment at `~/.pi/agent`, defaulting to Claude Opus 5.6
 through the Claude Code subscription provider (Claude Max), with Fable 5.2 for
 the `deep` mode. Native MCP and native codemode are enabled. Use `pi` or `pi-print`; retired
 `pi-personal`/`pi-work` wrappers and print aliases have been removed.
@@ -146,15 +146,15 @@ remain supported. `/mcp` replaces `/mcp-adapter`.
 
 ## Models and useful extensions
 
-The startup default is `claude-code/claude-opus-5-5` at `medium` thinking.
-Capability modes follow Anthropic's model guidance (Opus 5.5 at `medium` as the
+The startup default is `claude-code/claude-opus-5-6` at `medium` thinking.
+Capability modes follow Anthropic's model guidance (Opus 5.6 at `medium` as the
 daily driver; raise effort before moving up a model):
 
 | Mode | Provider | Model | Thinking |
 |---|---|---|---|
-| light | `claude-code` | Claude Sonnet 5.5 | medium |
-| default | `claude-code` | Claude Opus 5.5 | medium |
-| high | `claude-code` | Claude Opus 5.5 | high |
+| light | `claude-code` | Claude Sonnet 5.6 | medium |
+| default | `claude-code` | Claude Opus 5.6 | medium |
+| high | `claude-code` | Claude Opus 5.6 | high |
 | deep | `claude-code` | Claude Fable 5.2 | high |
 
 `/mode` or `Ctrl+Shift+M` opens the native selector; `/mode deep` applies a preset.
@@ -165,8 +165,8 @@ rather than provider fallback.
 
 Fable 5.2 is included on Claude Max (up to 50% of weekly limits); on Pro it
 would bill pay-as-you-go usage credits. If the plan drops back to Pro, change
-`deep` to `claude-code`/`claude-opus-5-5` at `xhigh`. Use Fable as the planner/orchestrator for major refactors, architecture, and leading
-Rex-orchestrated children, with Opus 5.5 as the worker.
+`deep` to `claude-code`/`claude-opus-5-6` at `xhigh`. Use Fable as the planner/orchestrator for major refactors, architecture, and leading
+Rex-orchestrated children, with Opus 5.6 as the worker.
 
 **Fallback guard.** Pi decides provider availability from a startup auth check;
 for `claude-code` that is `claude auth status`. One failed or slow check makes

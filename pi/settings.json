@@ -1,7 +1,7 @@
 {
   "defaultProvider": "claude-code",
   "defaultTools": ["+codemode"],
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "defaultThinkingLevel": "medium",
   "skills": [
     "~/.dotfiles/.ai-runtime/pi/skills",
